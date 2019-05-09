@@ -1,5 +1,3 @@
-# Writing a driver for a communication device
-
 This guide provides high-level step by step instructions on how to support a new communication device (like a cellular modem or WiFi module).
 
 The general approach for writing a communication device driver is creating a state machine to send data to the device and process all possible replies. Because of the non-blocking design of the Cicada library, it's not allowed to busy-wait for a reply or even for data being sent to device. Instead, the driver must only process data which is already available in a buffer, or copy data into a buffer. The driver must be fully aware of the current state of the communication device.
