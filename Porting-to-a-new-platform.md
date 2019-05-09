@@ -1,5 +1,3 @@
-# Porting to a new platform
-
 While the core library is platform agnostic and written in pure C++, there is also platform dependent code which needs to be written for each supported micro-controller. This article is a high level step-by-step instruction on how write this code.
 
 ### Overview
