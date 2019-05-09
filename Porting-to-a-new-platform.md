@@ -16,7 +16,7 @@ Create a directory for your new platform in `cicada/platform/` and in `examples/
 and be descriptive of the supported MCU, like `stm32f1`.
 
 ### Adapt build system
-Create a `meson.build` file in your new platform directory, use an existing one as template. The minimum requirement for the build file are the list of source files assigned to `platform_src_files` and the binary suffix assigned to `bin_suffix`. Depending on your platform, there may be many more settings required, like compiler flags and include paths.
+Create a `meson.build` file in your new platform directory, use an existing one as template. The minimum requirements for the build file are the list of source files assigned to `platform_src_files` and the binary suffix assigned to `bin_suffix`. Depending on your platform, there may be many more settings required, like compiler flags and include paths.
 
 Finally, create a cross build file. Use the existing `stm32.cross.build` as template. The `cicada_build_target` must correspond to the names of the directories created before.
 
@@ -28,3 +28,6 @@ Implement `eDisableInterrupts()` and `eEnableInterrupts()`. This is required by 
 
 ### Create serial driver
 This is usually the largest task when supporting a new platform. Use one of the existing serial drivers as template. Subclass `BufferedSerial` and implement all the pure virtual functions from `ISerial`. The functions accessed by the enduser of your serial driver are already implemented in the BufferedSerial base class. It's non-blocking functions copy the data into the read/write buffers. Your task when writing a serial driver is to actually transmit the content these buffers to the serial hardware using an interrupt driven design.
+
+### Create an example how to use the serial driver on your new platform
+Each micro-controller has different ways on how to configure pins and ports for it's serial hardware. Write an example in the `examples/<yourplatform>` directory to show how to get your new serial driver running on the new platform. Create a `meson.build` file and make sure the example compiles and runs on the new micro-controller.
