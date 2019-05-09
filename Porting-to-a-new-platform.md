@@ -7,7 +7,7 @@ The main steps to support a new platform are:
 1. Create directories
 2. Create meson.build file and adapt build system
 3. Implement timer tick function
-4. Implement enable/disable IRQ function
+4. Implement enable/disable IRQ functions
 5. Create serial driver
 6. Create examples
 
@@ -20,3 +20,11 @@ Create a `meson.build` file in your new platform directory, use an existing one 
 
 Finally, create a cross build file. Use the existing `stm32.cross.build` as template. The `cicada_build_target` must correspond to the names of the directories created before.
 
+### Implement timer tick function
+Implement `E_TICK_TYPE eTickFunction()`. The E_TICK_TYPE is defined in `defines.h` and should usually be an `uint32_t`. The function must return the number of milliseconds since an arbitrary point of time. Most micro-controller APIs already provide this function, so you can simply forward the call if you use such a library.
+
+### Implement enable/disable IRQ functions
+Implement `eDisableInterrupts()` and `eEnableInterrupts()`. This is required by the library to lock access to buffers by disabling interrupts. It usually forwards to a call of your MCU library or to the according assembly instruction.
+
+### Create serial driver
+This is usually the largest task when supporting a new platform. Use one of the existing serial drivers as template. Subclass `BufferedSerial` and implement all the pure virtual functions from `ISerial`. The functions accessed by the enduser of your serial driver are already implemented in the BufferedSerial base class. It's non-blocking functions copy the data into the read/write buffers. Your task when writing a serial driver is to actually transmit the content these buffers to the serial hardware using an interrupt driven design.
